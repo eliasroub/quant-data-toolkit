@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-data-toolkit"
+version = "0.1.0"
+description = "One quality/cleaning framework for financial data — prices, macro, fundamentals, text — with typed datasets, auditable issue reports, and composable cleaning pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Elias Roubache" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+reporting = ["papermill>=2.6", "tqdm>=4.66", "jupyter>=1.0", "ipykernel>=6.29"]
+fred = ["fredapi>=0.5"]
+factors = ["pandas-datareader>=0.10"]
+text = ["requests>=2.31", "pdfplumber>=0.10", "beautifulsoup4>=4.12", "lxml>=4.9"]
+wrds = ["wrds>=3.1"]
+databento = ["databento>=0.34"]
+all = [
+    "quant-data-toolkit[reporting,fred,factors,text,wrds,databento]",
+]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["quantdata*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

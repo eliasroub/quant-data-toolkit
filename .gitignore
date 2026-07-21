@@ -1,0 +1,31 @@
+# Credentials — never commit these
+.env
+*.pgpass
+.pgpass
+
+# Data — raw/licensed data (CRSP, Bloomberg, TAQ, ...) must not be committed
+*.db
+*.sqlite
+data/
+*.parquet
+*.h5
+
+# Generated output
+reports/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
